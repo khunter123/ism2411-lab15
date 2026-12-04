@@ -6,7 +6,7 @@ df = pd.read_csv("data/clean_sales.csv")
 df["order_date"] = pd.to_datetime(df["order_date"])
 
 # ===== Q1: Which region drives the most revenue? =====
-# South was the top region with $577,070.57 in revenue, 58.1% above the regional average.
+# South, $577,070.57, 58.1% above average.
 rev = df.groupby("region")["revenue"].sum().reset_index().sort_values("revenue", ascending=False)
 plt.figure(figsize=(8, 5))
 plt.bar(rev["region"], rev["revenue"], color="steelblue")
@@ -22,7 +22,7 @@ print(f"Q1: {top['region']} led with ${top['revenue']:,.2f}, "
       f"{(top['revenue']/avg_reg-1)*100:.1f}% above the regional average.")
 
 # ===== Q2: How does revenue trend by month? =====
-# December was the peak month at $195,214.59, 30.3% above the monthly average.
+# December, $195,214.59, 30.3% above average.
 df["month"] = df["order_date"].dt.month
 monthly = df.groupby("month")["revenue"].sum().reset_index()
 plt.figure(figsize=(8, 5))
@@ -79,7 +79,6 @@ plt.close()
 summary = df.groupby("region")["revenue"].agg(total_revenue="sum", order_count="count").reset_index()
 summary["avg_order_value"] = summary["total_revenue"] / summary["order_count"]
 print(summary)
-# Most orders: <fill in from output>. Highest average order value: <fill in from output>.
 # Most orders: South (1,465). Highest average order value: North ($423.57).
 
 # ===== Self-Assessment =====
