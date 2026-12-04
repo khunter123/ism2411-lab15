@@ -81,7 +81,15 @@ summary["avg_order_value"] = summary["total_revenue"] / summary["order_count"]
 print(summary)
 # Most orders: <fill in from output>. Highest average order value: <fill in from output>.
 # Most orders: South (1,465). Highest average order value: North ($423.57).
+
 # ===== Self-Assessment =====
-# 1. (write in your own words)
-# 2. (write in your own words, using the sentences printed above)
-# 3. (write in your own words)
+# 1. I grouped the sales data by region and month in pandas and made charts in
+#    Matplotlib and Seaborn to see revenue totals, monthly trends, and how order
+#    sizes are spread out[span_1](start_span)[span_1](end_span).
+# 2. South led with $577,070.57, 58.1% above the regional average, Month 12
+#    peaked at $195,214.59, 30.3% above the monthly average, and order revenue has
+#    a median of $143.00 and a mean of $388.70, so the median makes more sense
+#    for a typical order because high-dollar orders pull the mean up[span_2](start_span)[span_2](end_span).
+# 3. Picking the right chart and summary stat matters when data is skewed—using
+#    the median instead of the mean and a boxplot instead of just averages—and
+#    Seaborn gets a clean chart up faster while Matplotlib lets me tweak more[span_3](start_span)[span_3](end_span).
